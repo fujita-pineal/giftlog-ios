@@ -140,12 +140,8 @@ struct AddGiftView: View {
             
             Picker("種類", selection: $direction) {
                 ForEach(GiftDirection.allCases, id: \.self) { dir in
-                    HStack {
-                        Image(systemName: dir.icon)
-                            .foregroundColor(dir.color)
-                        Text(dir.displayName)
-                    }
-                    .tag(dir)
+                    Label(dir.displayName, systemImage: dir.icon)
+                        .tag(dir)
                 }
             }
             .pickerStyle(.segmented)
@@ -199,11 +195,8 @@ struct AddGiftView: View {
             
             Picker("イベント", selection: $event) {
                 ForEach(GiftEvent.allCases, id: \.self) { evt in
-                    HStack {
-                        Image(systemName: evt.icon)
-                        Text(evt.displayName)
-                    }
-                    .tag(evt)
+                    Label(evt.displayName, systemImage: evt.icon)
+                        .tag(evt)
                 }
             }
         } header: {
