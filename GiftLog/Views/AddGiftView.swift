@@ -140,7 +140,7 @@ struct AddGiftView: View {
             
             Picker("種類", selection: $direction) {
                 ForEach(GiftDirection.allCases, id: \.self) { dir in
-                    Label(dir.displayName, systemImage: dir.icon)
+                    Text("\(Image(systemName: dir.icon)) \(dir.displayName)")
                         .tag(dir)
                 }
             }
